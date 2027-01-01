@@ -12,7 +12,7 @@ export function JoinAndFooter() {
           guarantee future results. Never trade money you can&rsquo;t afford to lose.
         </p>
         <div className="pt-2 border-t border-[#1f3d4d]/70 flex flex-wrap items-center justify-between gap-4">
-          <span className="font-bold text-[#eaf0ef]">&copy; 2027 Key of Forex Academy</span>
+          <span className="font-display font-extrabold text-sm text-white antialiased">&copy; 2027 Key of Forex Academy</span>
           <a
             href="https://wa.me/2348149962245"
             target="_blank"

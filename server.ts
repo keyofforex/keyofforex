@@ -279,8 +279,8 @@ async function createServer() {
     }
   };
 
-  // Prevent browsers from caching stale standalone TrendSnap HTML
-  app.use('/trendsnap.html', (_req, res, next) => {
+  // Prevent browsers from caching stale standalone TrendSnap and Journal HTML
+  app.use(['/trendsnap.html', '/journal.html'], (_req, res, next) => {
     res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate');
     res.setHeader('Pragma', 'no-cache');
     res.setHeader('Expires', '0');

@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta http-equiv="Cache-Control" content="no-store, no-cache, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+<title>Journal | Key of Forex Academy</title>
+<meta name="description" content="Track your chart reads, hit rate, and R performance in one place.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,800;9..144,900&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#081c26;--card:#0d2532;--ink:#f2f1ec;--mute:#a9bcc6;--line:#264656;--acc:#c9a24b;--up:#34c08a;--down:#f0706a;--flat:#c9a24b;--head:#071721;--onacc:#10202a}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);font:15px/1.5 "Plus Jakarta Sans",system-ui,-apple-system,sans-serif}
+main{max-width:1120px;margin:0 auto;padding:12px 16px 48px}
+header{position:relative;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;background:var(--head);border:1px solid var(--line);border-radius:14px;padding:14px 18px}
+.hdr-top{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%}
+.brand-row{display:flex;align-items:center;gap:10px;min-width:0}
+.back{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:20px;line-height:1;text-decoration:none;flex-shrink:0}
+.back:hover{border-color:var(--acc);color:var(--acc)}
+h1{margin:0;font-family:Fraunces,Georgia,serif;font-weight:900;font-size:clamp(19px,5vw,26px);white-space:nowrap}
+h1 b{color:var(--acc)}
+h2{font-size:15px;margin:0 0 6px;color:var(--acc)}
+p{margin:4px 0}
+.mute{color:var(--mute)}
+#menubtn{margin:0;padding:8px 14px;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:8px;font:600 14px "Plus Jakarta Sans",system-ui,sans-serif;display:inline-flex;align-items:center;gap:6px;white-space:nowrap;cursor:pointer}
+#menubtn:hover{border-color:var(--acc);color:var(--acc)}
+#menu{width:100%;display:flex;flex-direction:column;gap:2px;margin-top:8px;padding-top:8px;border-top:1px solid var(--line)}
+#menu a{padding:9px 10px;border-radius:8px;color:var(--ink);text-decoration:none;font-size:14px;font-weight:600}
+#menu a:hover{background:var(--card);color:var(--acc)}
+#menu a[aria-current="page"]{color:var(--acc)}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-top:16px}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+.tile span{font-size:12px;color:var(--mute)}
+.tile b{display:block;font-size:22px;font-variant-numeric:tabular-nums;color:var(--acc)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin-top:16px}
+svg{display:block;width:100%;max-width:560px;height:auto;margin:8px 0}
+svg text{font:12px system-ui,sans-serif;fill:currentColor}
+.up{color:var(--up)}.down{color:var(--down)}.flat{color:var(--flat)}
+ul{margin:8px 0 0;padding-left:20px}
+#hist li{margin:8px 0}
+button.mini{margin:6px 6px 0 0;padding:5px 11px;font-size:13px;background:transparent;color:var(--ink);border:1px solid var(--line);border-radius:8px;font-weight:600;cursor:pointer}
+button.mini[aria-pressed="true"]{border-color:var(--acc);background:var(--acc);color:var(--onacc)}
+button.alt{margin-top:14px;padding:10px 18px;border-radius:8px;background:transparent;color:var(--ink);border:1px solid var(--line);font:600 14px "Plus Jakarta Sans",system-ui,sans-serif;cursor:pointer}
+button.alt:hover{border-color:var(--acc);color:var(--acc)}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div class="hdr-top">
+      <div class="brand-row">
+        <a class="back" href="/" aria-label="Back to Key of Forex Academy" title="Back to Key of Forex Academy">&larr;</a>
+        <h1>Trading <b>Journal</b></h1>
+      </div>
+      <button id="menubtn" type="button" aria-expanded="false" aria-controls="menu">&#9776; Menu</button>
+    </div>
+    <div id="menu" hidden>
+      <a href="/#live">Live Analysis</a>
+      <a href="/#calc">Calculator</a>
+      <a href="/#courses">Course</a>
+      <a href="/trendsnap.html?v=2">TrendSnap</a>
+      <a href="/journal.html" aria-current="page">Journal</a>
+    </div>
+  </header>
+
+  <div class="tiles" id="tiles"></div>
+
+  <section class="card">
+    <h2>Performance in R</h2>
+    <p class="mute">1R is the amount risked on a trade. Only marked trade ideas count, before fees.</p>
+    <div id="curve"></div>
+  </section>
+
+  <section class="card" id="histbox">
+    <h2>Journal (this browser only)</h2>
+    <p class="mute">After price plays out, mark each TrendSnap read below to track your hit rate and R return.</p>
+    <p id="stats"></p>
+    <ul id="hist"></ul>
+    <button class="alt" id="clear">Clear</button>
+  </section>
+</main>
+<script>
+(()=>{
+const $=id=>document.getElementById(id);
+const store={get:k=>{try{return JSON.parse(localStorage.getItem(k))}catch{return null}},set:(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
+function el(tag,text,cls){const n=document.createElement(tag);if(text!=null)n.textContent=String(text);if(cls)n.className=cls;return n}
+const tone=t=>/^up/i.test(t)?'up':/^down/i.test(t)?'down':'flat';
+const NS='http://www.w3.org/2000/svg';
+function sv(tag,a,text){const n=document.createElementNS(NS,tag);for(const k in a)n.setAttribute(k,a[k]);if(text!=null)n.textContent=text;return n}
+
+const mbtn=$('menubtn'),menu=$('menu');
+mbtn.onclick=()=>{const open=menu.hidden;menu.hidden=!open;mbtn.setAttribute('aria-expanded',String(open));mbtn.textContent=open?'✕ Close':'☰ Menu'};
+menu.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{menu.hidden=true;mbtn.setAttribute('aria-expanded','false');mbtn.textContent='☰ Menu'}));
+
+function dash(h){
+  const done=h.filter(x=>x.result),win=done.filter(x=>x.result==='Right').length;
+  const rs=done.filter(x=>x.rr).reverse().map(x=>x.result==='Right'?x.rr:-1),total=rs.reduce((a,b)=>a+b,0);
+  const t=$('tiles');t.textContent='';
+  [['Charts read',h.length],['Hit rate',done.length?Math.round(win/done.length*100)+'%':'None yet'],['Marked',done.length],['Total R',rs.length?(total>0?'+':'')+total.toFixed(2):'None yet']].forEach(([k,v])=>{const d=el('div',null,'tile');d.append(el('span',k),el('b',v));t.append(d)});
+  const c=$('curve');c.textContent='';
+  if(rs.length<2)c.append(el('p','Mark at least two trade ideas to draw the curve.','mute'));
+  else{let sum=0;const pts=[0,...rs.map(v=>sum+=v)],hi=Math.max(...pts,0),lo=Math.min(...pts,0),y=v=>10+(hi-v)/(hi-lo||1)*140,x=i=>i/(pts.length-1)*400;
+    const g=sv('svg',{viewBox:'0 0 400 160',role:'img','aria-label':'Cumulative R over '+rs.length+' trades, now '+total.toFixed(2)});
+    g.append(sv('line',{x1:0,x2:400,y1:y(0),y2:y(0),style:'stroke:var(--line)'}),sv('polyline',{points:pts.map((v,i)=>x(i)+','+y(v)).join(' '),style:'fill:none;stroke:var('+(total<0?'--down':'--up')+');stroke-width:2.5'}));
+    c.append(g,el('p',rs.length+' trades, '+(total>0?'+':'')+total.toFixed(2)+'R overall.'))}
+}
+function history(){
+  const h=store.get('hist')||[];$('hist').textContent='';dash(h);
+  if(!h.length)$('hist').append(el('li','No reads yet. Analyze a chart in TrendSnap to log reads here.'));
+  const w=h.filter(x=>x.result==='Right').length,l=h.filter(x=>x.result==='Wrong').length;
+  $('stats').textContent=w+l?'Right '+w+', wrong '+l+' ('+Math.round(w/(w+l)*100)+'% of '+(w+l)+' marked).'+(w+l<30?' Too few to judge yet; aim for 30 or more.':''):'Nothing marked yet.';
+  h.forEach((x,i)=>{const li=el('li');li.append(el('strong',x.trend,tone(x.trend)),document.createTextNode(' · '+x.label+' · '+x.when+(x.rr?' · plan '+x.rr.toFixed(2)+'R':'')),el('br'));
+    ['Right','Wrong'].forEach(k=>{const b=el('button',x.rr?(k==='Right'?'Target hit':'Stopped out'):k,'mini');b.setAttribute('aria-pressed',x.result===k);b.onclick=()=>{h[i].result=x.result===k?null:k;store.set('hist',h);history()};li.append(b)});$('hist').append(li)});
+}
+$('clear').onclick=()=>{if($('clear').dataset.sure){store.set('hist',[]);history();delete $('clear').dataset.sure;$('clear').textContent='Clear'}else{$('clear').dataset.sure=1;$('clear').textContent='Tap again to erase journal'}};
+history();
+})();
+</script>
+</body>
+</html>

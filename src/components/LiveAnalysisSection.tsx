@@ -369,7 +369,7 @@ export function LiveAnalysisSection({ onLoadIntoCalculator }: LiveAnalysisSectio
             <div
               role="group"
               aria-label="Filter setups by market"
-              className="inline-flex items-center gap-1 p-1 rounded-lg bg-[#0f2836] border border-[#1f3d4d]"
+              className="inline-flex flex-wrap max-w-full items-center gap-1 p-1 rounded-lg bg-[#0f2836] border border-[#1f3d4d]"
             >
               {(['All', 'Forex', 'Crypto', 'Metals'] as CategoryFilter[]).map((cat) => (
                 <button

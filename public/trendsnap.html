@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=1280">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta http-equiv="Cache-Control" content="no-store, no-cache, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
@@ -18,8 +18,6 @@
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,sans-serif}
 main{max-width:1120px;margin:0 auto;padding:12px 16px 48px}
 header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;padding-bottom:10px;border-bottom:1px solid var(--line)}
-#sessions{display:flex;flex-wrap:wrap;gap:6px;font-size:12px}
-.sess{border:1px solid var(--line);border-radius:99px;padding:3px 10px;color:var(--mute)}.sess.open{color:var(--up);border-color:var(--up)}
 nav{display:flex;gap:4px;margin-top:10px;overflow-x:auto}
 nav a{padding:8px 14px;border-radius:8px;text-decoration:none;color:var(--mute);font-weight:600;white-space:nowrap}
 nav a[aria-current]{background:var(--acc);color:#fff}
@@ -61,19 +59,27 @@ ul{margin:0;padding-left:20px}
 body{min-height:100vh;background:var(--bg)}
 header{background:var(--head);border:1px solid var(--line);border-radius:14px;padding:14px 18px}
 body,button{font-family:"Plus Jakarta Sans",system-ui,sans-serif}h1{font-family:Fraunces,Georgia,serif}.back{color:var(--mute);font-size:13px}h1 b{color:var(--acc)}
-.sess{background:var(--card)}.sess.open{background:#0b292d;color:var(--up);border-color:#1f7a5c}
 nav a[aria-current],#go,.mini[aria-pressed="true"]{background:var(--acc);border-color:var(--acc);color:var(--onacc)}
 .tile b{color:var(--acc)}
 h2{color:var(--acc)}
 #drop{border-color:var(--acc)}
 .verdict{display:inline-block;padding:4px 18px;border:1px solid currentColor;border-radius:10px}
 #result:has(.verdict.up){border-color:var(--up)}#result:has(.verdict.down){border-color:var(--down)}#result:has(.verdict.flat){border-color:var(--flat)}
+header{position:relative}
+.hdr-top{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%}
+.brand-row{display:flex;align-items:center;gap:10px;min-width:0}
+.back{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:20px;line-height:1;text-decoration:none;flex-shrink:0}
+.back:hover{border-color:var(--acc);color:var(--acc)}
+#menubtn{margin:0;padding:8px 14px;background:var(--card);color:var(--ink);border:1px solid var(--line);font-size:14px;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+#menubtn:hover{border-color:var(--acc);color:var(--acc)}
+#menu{width:100%;display:flex;flex-direction:column;gap:2px;margin-top:8px;padding-top:8px;border-top:1px solid var(--line)}
+#menu a{padding:9px 10px;border-radius:8px;color:var(--ink);text-decoration:none;font-size:14px;font-weight:600}
+#menu a:hover{background:var(--card);color:var(--acc)}
 </style>
 </head>
 <body>
 <main>
-<header><div><h1>Trend<b>Snap</b></h1><a class="back" href="/">&larr; Key of Forex Academy</a></div><div id="sessions" aria-label="Market sessions"></div></header>
-<nav><a href="#analyze">Analyze</a><a href="#risk">Risk</a><a href="#journal">Journal</a></nav>
+<header><div class="hdr-top"><div class="brand-row"><a class="back" href="/" aria-label="Back to Key of Forex Academy" title="Back to Key of Forex Academy">&larr;</a><h1>Trend<b>Snap</b></h1></div><button id="menubtn" type="button" aria-expanded="false" aria-controls="menu">&#9776; Menu</button></div><div id="menu" hidden><a href="/#live">Live Analysis</a><a href="/#calc">Calculator</a><a href="/#courses">Course</a><a href="/trendsnap.html?v=2">TrendSnap</a><a href="/journal.html">Journal</a></div></header>
 <div class="tiles" id="tiles"></div>
 
 <div id="v-analyze">
@@ -98,29 +104,6 @@ h2{color:var(--acc)}
 <section class="card" id="watchbox" hidden><h2 style="margin-top:0">Watchlist (from your latest reads)</h2><div class="scroll"><table><thead><tr><th>Market</th><th>Trend</th><th>Score</th><th>Read at</th></tr></thead><tbody id="watch"></tbody></table></div></section>
 </div>
 
-<div id="v-risk" hidden>
-
-<section class="card">
-  <h2 style="margin-top:0">Position size calculator</h2>
-  <div class="grid">
-    <label class="f">Account size<input id="acct" type="number" min="0" step="any" inputmode="decimal"></label>
-    <label class="f">Risk per trade %<input id="risk" type="number" min="0" step="any" value="1" inputmode="decimal"></label>
-    <label class="f">Entry<input id="entry" type="number" step="any" inputmode="decimal"></label>
-    <label class="f">Stop loss<input id="sl" type="number" step="any" inputmode="decimal"></label>
-    <label class="f">Target<input id="tp" type="number" step="any" inputmode="decimal"></label>
-    <label class="f">Money per 1.0 price move, per unit<input id="pv" type="number" min="0" step="any" value="1" inputmode="decimal"></label>
-  </div>
-  <p class="mute">Leave the last box at 1 for shares and spot crypto. For futures, CFDs or forex lots, enter your broker's contract value.</p>
-  <p id="calc" role="status"></p>
-</section>
-
-</div>
-
-<div id="v-journal" hidden>
-<section class="card"><h2 style="margin-top:0">Performance in R</h2><p class="mute">1R is the amount risked on a trade. Only marked trade ideas count, before fees.</p><div id="curve"></div></section>
-<section class="card" id="histbox"><h2 style="margin-top:0">Journal (this browser only)</h2><p class="mute">After price plays out, mark each read.</p><p id="stats"></p><ul id="hist"></ul><button class="alt" id="clear" style="margin-left:0">Clear</button></section>
-</div>
-
 <p class="mute" style="margin-top:16px">This is an AI reading of a picture, not financial advice or a trade signal you should rely on. It can misread charts, and a trend can reverse at any time. Check it yourself and decide your own risk.</p>
 </main>
 <script>
@@ -130,7 +113,7 @@ const store={get:k=>{try{return JSON.parse(localStorage.getItem(k))}catch{return
 let imgs=[],busy=false,ctl;
 const msg=t=>$('msg').textContent=t;
 const prefs=store.get('prefs')||{};if(prefs.style)$('style').value=prefs.style;if(prefs.note)$('note').value=prefs.note;
-const save=()=>store.set('prefs',Object.fromEntries(['style','note','acct','risk','pv'].map(i=>[i,$(i).value])));
+const save=()=>store.set('prefs',Object.fromEntries(['style','note'].map(i=>[i,$(i).value])));
 for(const id of ['style','note'])$(id).oninput=save;
 const sync=()=>$('go').disabled=!imgs.length||busy;
 
@@ -172,20 +155,6 @@ function plan(p){
   if(long?!(s<e&&e<t):!(t<e&&e<s))return null;
   return {side:p.side,e,s,t,rr:Math.abs(t-e)/Math.abs(e-s),trigger:p.trigger};
 }
-function calc(){
-  const [a,r,e,s,t,pv]=['acct','risk','entry','sl','tp','pv'].map(i=>num($(i).value));
-  const out=$('calc');
-  if(e===null||s===null||e===s){out.textContent='Enter an entry and a stop loss to size the trade.';return}
-  const parts=[];
-  if(a>0&&r>0&&pv>0){const money=a*r/100,units=money/(Math.abs(e-s)*pv);parts.push('Risking '+fmt(money)+', size is '+fmt(units)+' units. Position value: '+fmt(units*e*pv)+'.')}
-  else parts.push('Add account size and risk % to get a size.');
-  if(t!==null){if((e-s)*(t-e)>0)parts.push('Reward to risk: '+(Math.abs(t-e)/Math.abs(e-s)).toFixed(2)+' to 1.');else parts.push('Target and stop should be on opposite sides of the entry.')}
-  if(r>2)parts.push('Risking over 2% per trade can drain an account quickly.');
-  out.textContent=parts.join(' ')+' Fees and slippage are not included.';
-}
-for(const id of ['acct','risk','pv'])if(prefs[id]!=null)$(id).value=prefs[id];
-for(const id of ['acct','risk','entry','sl','tp','pv'])$(id).oninput=()=>{save();calc()};
-calc();
 function show(r){
   const box=$('result');box.textContent='';box.hidden=false;$('empty').hidden=true;
   if(r.isChart===false){box.append(el('p',r.summary||'That does not look like a price chart. Try a clearer screenshot.'));return}
@@ -208,7 +177,6 @@ function show(r){
     box.append(ladder(p));
     if(p.trigger)box.append(el('p','Only if: '+p.trigger));
     if(p.rr<1.5)box.append(el('p','The reward is small for the risk. Skipping is reasonable.','flat'));
-    const b=el('button','Size this trade','mini');b.onclick=()=>{$('entry').value=p.e;$('sl').value=p.s;$('tp').value=p.t;calc();location.hash='risk'};box.append(b);
   }else box.append(el('p','No clear setup. Waiting is the better choice here.','mute'));
   if(r.invalidation){box.append(el('h2','What would prove this wrong'),el('p',r.invalidation))}
 }
@@ -227,40 +195,14 @@ function dash(h){
   const rs=done.filter(x=>x.rr).reverse().map(x=>x.result==='Right'?x.rr:-1),total=rs.reduce((a,b)=>a+b,0);
   const t=$('tiles');t.textContent='';
   [['Charts read',h.length],['Hit rate',done.length?Math.round(win/done.length*100)+'%':'None yet'],['Marked',done.length],['Total R',rs.length?(total>0?'+':'')+total.toFixed(2):'None yet']].forEach(([k,v])=>{const d=el('div',null,'tile');d.append(el('span',k),el('b',v));t.append(d)});
-  const c=$('curve');c.textContent='';
-  if(rs.length<2)c.append(el('p','Mark at least two trade ideas to draw the curve.','mute'));
-  else{let sum=0;const pts=[0,...rs.map(v=>sum+=v)],hi=Math.max(...pts,0),lo=Math.min(...pts,0),y=v=>10+(hi-v)/(hi-lo||1)*140,x=i=>i/(pts.length-1)*400;
-    const g=sv('svg',{viewBox:'0 0 400 160',role:'img','aria-label':'Cumulative R over '+rs.length+' trades, now '+total.toFixed(2)});
-    g.append(sv('line',{x1:0,x2:400,y1:y(0),y2:y(0),style:'stroke:var(--line)'}),sv('polyline',{points:pts.map((v,i)=>x(i)+','+y(v)).join(' '),style:'fill:none;stroke:var('+(total<0?'--down':'--up')+');stroke-width:2.5'}));
-    c.append(g,el('p',rs.length+' trades, '+(total>0?'+':'')+total.toFixed(2)+'R overall.'))}
   const seen=new Set(),w=$('watch');w.textContent='';
   h.forEach(x=>{const k=x.sym&&x.sym!=='Not visible'?x.sym:null;if(!k||seen.has(k))return;seen.add(k);const tr=el('tr');tr.append(el('td',k),el('td',x.trend,tone(x.trend)),el('td',x.score==null?'n/a':(x.score>0?'+':'')+x.score),el('td',x.when));w.append(tr)});
   $('watchbox').hidden=!seen.size;
 }
-function sessions(){
-  const box=$('sessions');box.textContent='';const now=new Date(),d=now.getUTCDay(),h=now.getUTCHours();
-  const weekend=d===6||(d===5&&h>=22)||(d===0&&h<22);
-  [['Sydney',22,7],['Tokyo',0,9],['London',8,17],['New York',13,22]].forEach(([n,a,b])=>{
-    const o=!weekend&&(a<b?h>=a&&h<b:h>=a||h<b);
-    box.append(el('span',n+(o?' · open':' · closed'),'sess'+(o?' open':'')));
-  });
-}
-sessions();setInterval(sessions,30000);
-function route(){
-  const v=['risk','journal'].includes(location.hash.slice(1))?location.hash.slice(1):'analyze';
-  for(const n of ['analyze','risk','journal'])$('v-'+n).hidden=n!==v;
-  document.querySelectorAll('nav a').forEach(a=>a.hash==='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
-}
-addEventListener('hashchange',route);route();
-function history(){
-  const h=store.get('hist')||[];$('hist').textContent='';dash(h);
-  if(!h.length)$('hist').append(el('li','No reads yet. They appear here after your first analysis.'));
-  const w=h.filter(x=>x.result==='Right').length,l=h.filter(x=>x.result==='Wrong').length;
-  $('stats').textContent=w+l?'Right '+w+', wrong '+l+' ('+Math.round(w/(w+l)*100)+'% of '+(w+l)+' marked).'+(w+l<30?' Too few to judge yet; aim for 30 or more.':''):'Nothing marked yet.';
-  h.forEach((x,i)=>{const li=el('li');li.append(el('strong',x.trend,tone(x.trend)),document.createTextNode(' · '+x.label+' · '+x.when+(x.rr?' · plan '+x.rr.toFixed(2)+'R':'')),el('br'));
-    ['Right','Wrong'].forEach(k=>{const b=el('button',x.rr?(k==='Right'?'Target hit':'Stopped out'):k,'mini');b.setAttribute('aria-pressed',x.result===k);b.onclick=()=>{h[i].result=x.result===k?null:k;store.set('hist',h);history()};li.append(b)});$('hist').append(li)});
-}
-$('clear').onclick=()=>{if($('clear').dataset.sure){store.set('hist',[]);history();delete $('clear').dataset.sure;$('clear').textContent='Clear'}else{$('clear').dataset.sure=1;$('clear').textContent='Tap again to erase journal'}};
+const mbtn=$('menubtn'),menu=$('menu');
+mbtn.onclick=()=>{const open=menu.hidden;menu.hidden=!open;mbtn.setAttribute('aria-expanded',String(open));mbtn.textContent=open?'✕ Close':'☰ Menu'};
+menu.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{menu.hidden=true;mbtn.setAttribute('aria-expanded','false');mbtn.textContent='☰ Menu'}));
+const history=()=>dash(store.get('hist')||[]);
 history();
 
 $('stop').onclick=()=>ctl?.abort();

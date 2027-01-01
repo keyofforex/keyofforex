@@ -116,7 +116,7 @@ export function HeroAndSessions() {
                 the entry, the stop, the target, and the exact reasoning behind them.
               </p>
 
-              <div className="mt-6 flex flex-wrap items-center gap-3">
+              <div className="mt-6 flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3">
                 <a
                   href="#live"
                   className="inline-flex items-center justify-center bg-[#c9a24b] text-[#0e2a3a] font-semibold text-base px-6 py-3 rounded-lg hover:bg-[#d9b25c] transition-colors whitespace-nowrap"
@@ -131,13 +131,13 @@ export function HeroAndSessions() {
                 </a>
               </div>
 
-              <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-[#a9bcc4]">
+              <div className="mt-5 flex flex-wrap items-center gap-x-4 sm:gap-x-5 gap-y-1.5 text-sm text-[#a9bcc4]">
                 <span>Daily session, Mon&ndash;Fri</span>
-                <span aria-hidden="true" className="text-[#5b7886]">
+                <span aria-hidden="true" className="hidden sm:inline text-[#5b7886]">
                   &middot;
                 </span>
                 <span>Every trade logged</span>
-                <span aria-hidden="true" className="text-[#5b7886]">
+                <span aria-hidden="true" className="hidden sm:inline text-[#5b7886]">
                   &middot;
                 </span>
                 <span>London&ndash;New York overlap</span>
@@ -171,10 +171,10 @@ export function HeroAndSessions() {
                     {countdown}
                   </div>
                 </div>
-                <div className="text-sm text-[#a9bcc4] max-w-[26ch]">
+                <div className="text-sm text-[#a9bcc4] max-w-[28ch] leading-relaxed">
                   Daily session: <span className="text-[#eaf0ef] font-medium">13:00&ndash;15:00 UTC</span>,
                   Mon&ndash;Fri. Starts at{' '}
-                  <span className="text-[#eaf0ef] font-mono tabular-nums">{localStartTime}</span>{' '}
+                  <span className="text-[#eaf0ef] font-mono tabular-nums mr-1">{localStartTime}</span>
                   your local time.
                 </div>
               </div>
