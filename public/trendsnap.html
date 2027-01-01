@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1280">
+<meta http-equiv="Cache-Control" content="no-store, no-cache, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+<title>TrendSnap | Key of Forex Academy</title>
+<meta name="description" content="Upload a chart screenshot for an AI trend read, trade idea, position size and journal.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,800&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap">
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--ink:#131722;--mute:#5d6473;--line:#dfe2e8;--acc:#2962ff;--up:#0a7d63;--down:#c62f3b;--flat:#8a6100}
+@media (prefers-color-scheme:dark){:root{--bg:#0f121a;--card:#181c27;--ink:#e6e8ee;--mute:#9aa1b1;--line:#2a2f3d;--acc:#5b86ff;--up:#2fc3a0;--down:#f7626c;--flat:#e0b14a}}
+:root[data-theme="light"]{--bg:#f6f7f9;--card:#fff;--ink:#131722;--mute:#5d6473;--line:#dfe2e8;--acc:#2962ff;--up:#0a7d63;--down:#c62f3b;--flat:#8a6100}
+:root[data-theme="dark"]{--bg:#0f121a;--card:#181c27;--ink:#e6e8ee;--mute:#9aa1b1;--line:#2a2f3d;--acc:#5b86ff;--up:#2fc3a0;--down:#f7626c;--flat:#e0b14a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,sans-serif}
+main{max-width:1120px;margin:0 auto;padding:12px 16px 48px}
+header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;padding-bottom:10px;border-bottom:1px solid var(--line)}
+#sessions{display:flex;flex-wrap:wrap;gap:6px;font-size:12px}
+.sess{border:1px solid var(--line);border-radius:99px;padding:3px 10px;color:var(--mute)}.sess.open{color:var(--up);border-color:var(--up)}
+nav{display:flex;gap:4px;margin-top:10px;overflow-x:auto}
+nav a{padding:8px 14px;border-radius:8px;text-decoration:none;color:var(--mute);font-weight:600;white-space:nowrap}
+nav a[aria-current]{background:var(--acc);color:#fff}
+.cols{display:grid;grid-template-columns:minmax(0,1fr);gap:0 16px;align-items:start}
+@media (min-width:860px){.cols{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-top:16px}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px}.tile b{display:block;font-size:22px;font-variant-numeric:tabular-nums}
+.tile span{font-size:12px;color:var(--mute)}
+svg{display:block;width:100%;max-width:520px;height:auto;margin:8px 0}svg text{font:12px system-ui,sans-serif;fill:currentColor}
+.scroll{overflow-x:auto}table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}td,th{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line)}th{font-size:12px;color:var(--mute);font-weight:600}
+h1{margin:0;font-size:26px}h2{font-size:15px;margin:20px 0 6px}p{margin:4px 0}
+.mute{color:var(--mute)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin-top:16px}
+#drop{display:block;border:2px dashed var(--line);border-radius:10px;padding:28px 12px;text-align:center;cursor:pointer}
+#drop.over,#drop:focus-within{border-color:var(--acc)}
+#file{position:absolute;opacity:0;width:1px;height:1px}
+#thumbs{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.thumb{width:150px}.thumb img{width:100%;height:90px;object-fit:cover;border-radius:8px;border:1px solid var(--line)}
+.thumb button,.mini{margin:2px 6px 0 0;padding:4px 10px;font-size:13px;background:transparent;color:var(--ink);border:1px solid var(--line)}
+.mini[aria-pressed="true"]{border-color:var(--acc);background:var(--acc);color:#fff}
+input[type=number]{width:100%;margin-top:4px;padding:9px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:0 12px}
+.meter{height:10px;border-radius:5px;background:linear-gradient(90deg,var(--down),var(--flat),var(--up));position:relative;margin:12px 0 2px}
+.meter i{position:absolute;top:-4px;width:4px;height:18px;margin-left:-2px;background:var(--ink);border-radius:2px}
+.ends{display:flex;justify-content:space-between;font-size:12px;color:var(--mute)}
+label.f{display:block;margin-top:12px;font-weight:600}
+select,textarea{width:100%;margin-top:4px;padding:9px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit}
+button{margin-top:14px;padding:11px 20px;border:0;border-radius:8px;background:var(--acc);color:#fff;font:600 15px system-ui,sans-serif;cursor:pointer}
+button:disabled{opacity:.45;cursor:default}
+button.alt{background:transparent;color:var(--ink);border:1px solid var(--line);margin-left:8px}
+.verdict{font-size:30px;font-weight:750}
+.up{color:var(--up)}.down{color:var(--down)}.flat{color:var(--flat)}
+dl{display:grid;grid-template-columns:auto 1fr;gap:4px 16px;margin:10px 0}dt{color:var(--mute)}dd{margin:0}
+ul{margin:0;padding-left:20px}
+#hist li{margin:3px 0}
+[hidden]{display:none!important}
+
+:root,:root[data-theme="light"],:root[data-theme="dark"]{color-scheme:dark;--bg:#081c26;--card:#0d2532;--ink:#f2f1ec;--mute:#a9bcc6;--line:#264656;--acc:#c9a24b;--up:#34c08a;--down:#f0706a;--flat:#c9a24b;--head:#071721;--onacc:#10202a}
+body{min-height:100vh;background:var(--bg)}
+header{background:var(--head);border:1px solid var(--line);border-radius:14px;padding:14px 18px}
+body,button{font-family:"Plus Jakarta Sans",system-ui,sans-serif}h1{font-family:Fraunces,Georgia,serif}.back{color:var(--mute);font-size:13px}h1 b{color:var(--acc)}
+.sess{background:var(--card)}.sess.open{background:#0b292d;color:var(--up);border-color:#1f7a5c}
+nav a[aria-current],#go,.mini[aria-pressed="true"]{background:var(--acc);border-color:var(--acc);color:var(--onacc)}
+.tile b{color:var(--acc)}
+h2{color:var(--acc)}
+#drop{border-color:var(--acc)}
+.verdict{display:inline-block;padding:4px 18px;border:1px solid currentColor;border-radius:10px}
+#result:has(.verdict.up){border-color:var(--up)}#result:has(.verdict.down){border-color:var(--down)}#result:has(.verdict.flat){border-color:var(--flat)}
+</style>
+</head>
+<body>
+<main>
+<header><div><h1>Trend<b>Snap</b></h1><a class="back" href="/">&larr; Key of Forex Academy</a></div><div id="sessions" aria-label="Market sessions"></div></header>
+<nav><a href="#analyze">Analyze</a><a href="#risk">Risk</a><a href="#journal">Journal</a></nav>
+<div class="tiles" id="tiles"></div>
+
+<div id="v-analyze">
+<div class="cols">
+
+<section class="card">
+  <label id="drop" for="file"><strong>Add up to 3 charts</strong><br><span class="mute">Best result: the same symbol on a higher, middle and lower timeframe. Tap, drag, or paste with Ctrl/Cmd+V</span><input id="file" type="file" accept="image/png,image/jpeg,image/webp,image/gif" multiple></label>
+  <div id="thumbs"></div>
+  <label class="f" for="style">Trading style</label>
+  <select id="style"><option>Scalping (minutes)</option><option selected>Day trading (hours)</option><option>Swing trading (days to weeks)</option><option>Position (months)</option></select>
+  <label class="f" for="note">Note (optional)</label>
+  <textarea id="note" rows="2" placeholder="e.g. BTCUSD 15m, watching the breakout"></textarea>
+  <button id="go" disabled>Read the trend</button><button id="stop" class="alt" hidden>Stop</button>
+  <p id="msg" class="mute" role="status"></p>
+</section>
+
+<div>
+<section class="card" id="empty"><h2 style="margin-top:0">Your analysis will appear here</h2><p class="mute">Add one to three charts, choose a style and tap Read the trend. Keep the price scale visible so levels can be read.</p></section>
+<section class="card" id="result" hidden aria-live="polite"></section>
+</div>
+</div>
+<section class="card" id="watchbox" hidden><h2 style="margin-top:0">Watchlist (from your latest reads)</h2><div class="scroll"><table><thead><tr><th>Market</th><th>Trend</th><th>Score</th><th>Read at</th></tr></thead><tbody id="watch"></tbody></table></div></section>
+</div>
+
+<div id="v-risk" hidden>
+
+<section class="card">
+  <h2 style="margin-top:0">Position size calculator</h2>
+  <div class="grid">
+    <label class="f">Account size<input id="acct" type="number" min="0" step="any" inputmode="decimal"></label>
+    <label class="f">Risk per trade %<input id="risk" type="number" min="0" step="any" value="1" inputmode="decimal"></label>
+    <label class="f">Entry<input id="entry" type="number" step="any" inputmode="decimal"></label>
+    <label class="f">Stop loss<input id="sl" type="number" step="any" inputmode="decimal"></label>
+    <label class="f">Target<input id="tp" type="number" step="any" inputmode="decimal"></label>
+    <label class="f">Money per 1.0 price move, per unit<input id="pv" type="number" min="0" step="any" value="1" inputmode="decimal"></label>
+  </div>
+  <p class="mute">Leave the last box at 1 for shares and spot crypto. For futures, CFDs or forex lots, enter your broker's contract value.</p>
+  <p id="calc" role="status"></p>
+</section>
+
+</div>
+
+<div id="v-journal" hidden>
+<section class="card"><h2 style="margin-top:0">Performance in R</h2><p class="mute">1R is the amount risked on a trade. Only marked trade ideas count, before fees.</p><div id="curve"></div></section>
+<section class="card" id="histbox"><h2 style="margin-top:0">Journal (this browser only)</h2><p class="mute">After price plays out, mark each read.</p><p id="stats"></p><ul id="hist"></ul><button class="alt" id="clear" style="margin-left:0">Clear</button></section>
+</div>
+
+<p class="mute" style="margin-top:16px">This is an AI reading of a picture, not financial advice or a trade signal you should rely on. It can misread charts, and a trend can reverse at any time. Check it yourself and decide your own risk.</p>
+</main>
+<script>
+(async()=>{
+const $=id=>document.getElementById(id);
+const store={get:k=>{try{return JSON.parse(localStorage.getItem(k))}catch{return null}},set:(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
+let imgs=[],busy=false,ctl;
+const msg=t=>$('msg').textContent=t;
+const prefs=store.get('prefs')||{};if(prefs.style)$('style').value=prefs.style;if(prefs.note)$('note').value=prefs.note;
+const save=()=>store.set('prefs',Object.fromEntries(['style','note','acct','risk','pv'].map(i=>[i,$(i).value])));
+for(const id of ['style','note'])$(id).oninput=save;
+const sync=()=>$('go').disabled=!imgs.length||busy;
+
+const maxImgs=3;
+async function shrink(f){
+  const bmp=await createImageBitmap(f),k=Math.min(1,1600/Math.max(bmp.width,bmp.height)),c=document.createElement('canvas');
+  c.width=Math.round(bmp.width*k);c.height=Math.round(bmp.height*k);
+  const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.drawImage(bmp,0,0,c.width,c.height);
+  return c.toDataURL('image/jpeg',.85).split(',')[1];
+}
+function thumbs(){
+  const t=$('thumbs');t.textContent='';
+  imgs.forEach((x,i)=>{const d=el('div',null,'thumb'),p=el('img'),b=el('button','Remove chart '+(i+1));p.src=x.url;p.alt='Chart '+(i+1);b.type='button';
+    b.onclick=()=>{if(busy)return;URL.revokeObjectURL(x.url);imgs.splice(i,1);$('result').hidden=true;thumbs();sync()};d.append(p,b);t.append(d)});
+}
+function pick(files){
+  if(busy)return;let note='';
+  for(const f of files){
+    if(!/^image\/(png|jpeg|webp|gif)$/.test(f.type)){note='Please use PNG, JPEG, WebP or GIF images.';continue}
+    if(imgs.length>=maxImgs){note='Up to '+maxImgs+' chart(s). Remove one to add another.';break}
+    imgs.push({f,url:URL.createObjectURL(f)});$('result').hidden=true;
+  }
+  msg(note);thumbs();sync();
+}
+$('file').onchange=e=>{pick([...e.target.files]);e.target.value=''};
+addEventListener('paste',e=>{const f=[...e.clipboardData.files];if(f.length){e.preventDefault();pick(f)}});
+addEventListener('dragover',e=>{e.preventDefault();$('drop').classList.add('over')});
+addEventListener('dragleave',()=>$('drop').classList.remove('over'));
+addEventListener('drop',e=>{e.preventDefault();$('drop').classList.remove('over');pick([...e.dataTransfer.files])});
+
+function el(tag,text,cls){const n=document.createElement(tag);if(text!=null)n.textContent=String(text);if(cls)n.className=cls;return n}
+const tone=t=>/^up/i.test(t)?'up':/^down/i.test(t)?'down':'flat';
+function list(box,title,items){if(!Array.isArray(items)||!items.length)return;box.append(el('h2',title));const u=el('ul');items.forEach(i=>u.append(el('li',i)));box.append(u)}
+const num=v=>{const m=String(v??'').replace(/,/g,'').trim();return /^-?\d+(\.\d+)?$/.test(m)?+m:null};
+const fmt=v=>v.toLocaleString([],{maximumFractionDigits:6});
+function plan(p){
+  if(!p)return null;const e=num(p.entry),s=num(p.stop),t=num(p.target),long=p.side==='Long';
+  if(e===null||s===null||t===null||!(long||p.side==='Short'))return null;
+  if(long?!(s<e&&e<t):!(t<e&&e<s))return null;
+  return {side:p.side,e,s,t,rr:Math.abs(t-e)/Math.abs(e-s),trigger:p.trigger};
+}
+function calc(){
+  const [a,r,e,s,t,pv]=['acct','risk','entry','sl','tp','pv'].map(i=>num($(i).value));
+  const out=$('calc');
+  if(e===null||s===null||e===s){out.textContent='Enter an entry and a stop loss to size the trade.';return}
+  const parts=[];
+  if(a>0&&r>0&&pv>0){const money=a*r/100,units=money/(Math.abs(e-s)*pv);parts.push('Risking '+fmt(money)+', size is '+fmt(units)+' units. Position value: '+fmt(units*e*pv)+'.')}
+  else parts.push('Add account size and risk % to get a size.');
+  if(t!==null){if((e-s)*(t-e)>0)parts.push('Reward to risk: '+(Math.abs(t-e)/Math.abs(e-s)).toFixed(2)+' to 1.');else parts.push('Target and stop should be on opposite sides of the entry.')}
+  if(r>2)parts.push('Risking over 2% per trade can drain an account quickly.');
+  out.textContent=parts.join(' ')+' Fees and slippage are not included.';
+}
+for(const id of ['acct','risk','pv'])if(prefs[id]!=null)$(id).value=prefs[id];
+for(const id of ['acct','risk','entry','sl','tp','pv'])$(id).oninput=()=>{save();calc()};
+calc();
+function show(r){
+  const box=$('result');box.textContent='';box.hidden=false;$('empty').hidden=true;
+  if(r.isChart===false){box.append(el('p',r.summary||'That does not look like a price chart. Try a clearer screenshot.'));return}
+  box.append(el('div',r.trend||'Unclear','verdict '+tone(r.trend||'')),el('p',r.summary||''));
+  const sc=Number(r.score);
+  if(Number.isFinite(sc)){const c=Math.max(-100,Math.min(100,sc)),m=el('div',null,'meter'),i=el('i'),ends=el('div',null,'ends');i.style.left=(c+100)/2+'%';m.append(i);m.setAttribute('role','img');m.setAttribute('aria-label','Signal score '+c+' from -100 to 100');ends.append(el('span','Bearish'),el('span','Signal score '+(c>0?'+':'')+c),el('span','Bullish'));box.append(m,ends)}
+  const d=el('dl');
+  [['Symbol',r.symbol],['Strength',r.strength],['Confidence',r.confidence],['Bias',r.bias],['Structure',r.structure],['Pattern',r.pattern]].forEach(([k,v])=>d.append(el('dt',k),el('dd',v||'Not visible')));
+  box.append(d);
+  if(Array.isArray(r.timeframes))list(box,'By timeframe',r.timeframes.map(t=>(t?.timeframe||'Unknown')+': '+(t?.trend||'Unclear')+'. '+(t?.note||'')));
+  if(r.alignment){box.append(el('h2','Do the timeframes agree?'),el('p',r.alignment))}
+  list(box,'What the chart shows',r.evidence);
+  list(box,'Signals against this read',r.against);
+  list(box,'Support levels',r.support);
+  list(box,'Resistance levels',r.resistance);
+  box.append(el('h2','Trade idea'));
+  const p=plan(r.plan);
+  if(p){
+    box.append(el('p',p.side+' · entry '+fmt(p.e)+' · stop '+fmt(p.s)+' · target '+fmt(p.t)+' · reward to risk '+p.rr.toFixed(2)+' to 1'));
+    box.append(ladder(p));
+    if(p.trigger)box.append(el('p','Only if: '+p.trigger));
+    if(p.rr<1.5)box.append(el('p','The reward is small for the risk. Skipping is reasonable.','flat'));
+    const b=el('button','Size this trade','mini');b.onclick=()=>{$('entry').value=p.e;$('sl').value=p.s;$('tp').value=p.t;calc();location.hash='risk'};box.append(b);
+  }else box.append(el('p','No clear setup. Waiting is the better choice here.','mute'));
+  if(r.invalidation){box.append(el('h2','What would prove this wrong'),el('p',r.invalidation))}
+}
+const NS='http://www.w3.org/2000/svg';
+function sv(tag,a,text){const n=document.createElementNS(NS,tag);for(const k in a)n.setAttribute(k,a[k]);if(text!=null)n.textContent=text;return n}
+function ladder(p){
+  const g=sv('svg',{viewBox:'0 0 400 170',role:'img','aria-label':'Trade levels: target '+fmt(p.t)+', entry '+fmt(p.e)+', stop '+fmt(p.s)});
+  const hi=Math.max(p.t,p.s),lo=Math.min(p.t,p.s),y=v=>18+(hi-v)/(hi-lo)*134;
+  const zone=(a,b,c)=>g.append(sv('rect',{x:0,width:400,y:Math.min(y(a),y(b)),height:Math.abs(y(a)-y(b)),style:'fill:var('+c+');opacity:.18'}));
+  zone(p.e,p.t,'--up');zone(p.e,p.s,'--down');
+  [['Target',p.t,'--up'],['Entry',p.e,'--acc'],['Stop',p.s,'--down']].forEach(([n,v,c])=>{g.append(sv('line',{x1:0,x2:400,y1:y(v),y2:y(v),style:'stroke:var('+c+');stroke-width:2'}),sv('text',{x:8,y:y(v)+(y(v)>90?-5:14)},n+' '+fmt(v)))});
+  return g;
+}
+function dash(h){
+  const done=h.filter(x=>x.result),win=done.filter(x=>x.result==='Right').length;
+  const rs=done.filter(x=>x.rr).reverse().map(x=>x.result==='Right'?x.rr:-1),total=rs.reduce((a,b)=>a+b,0);
+  const t=$('tiles');t.textContent='';
+  [['Charts read',h.length],['Hit rate',done.length?Math.round(win/done.length*100)+'%':'None yet'],['Marked',done.length],['Total R',rs.length?(total>0?'+':'')+total.toFixed(2):'None yet']].forEach(([k,v])=>{const d=el('div',null,'tile');d.append(el('span',k),el('b',v));t.append(d)});
+  const c=$('curve');c.textContent='';
+  if(rs.length<2)c.append(el('p','Mark at least two trade ideas to draw the curve.','mute'));
+  else{let sum=0;const pts=[0,...rs.map(v=>sum+=v)],hi=Math.max(...pts,0),lo=Math.min(...pts,0),y=v=>10+(hi-v)/(hi-lo||1)*140,x=i=>i/(pts.length-1)*400;
+    const g=sv('svg',{viewBox:'0 0 400 160',role:'img','aria-label':'Cumulative R over '+rs.length+' trades, now '+total.toFixed(2)});
+    g.append(sv('line',{x1:0,x2:400,y1:y(0),y2:y(0),style:'stroke:var(--line)'}),sv('polyline',{points:pts.map((v,i)=>x(i)+','+y(v)).join(' '),style:'fill:none;stroke:var('+(total<0?'--down':'--up')+');stroke-width:2.5'}));
+    c.append(g,el('p',rs.length+' trades, '+(total>0?'+':'')+total.toFixed(2)+'R overall.'))}
+  const seen=new Set(),w=$('watch');w.textContent='';
+  h.forEach(x=>{const k=x.sym&&x.sym!=='Not visible'?x.sym:null;if(!k||seen.has(k))return;seen.add(k);const tr=el('tr');tr.append(el('td',k),el('td',x.trend,tone(x.trend)),el('td',x.score==null?'n/a':(x.score>0?'+':'')+x.score),el('td',x.when));w.append(tr)});
+  $('watchbox').hidden=!seen.size;
+}
+function sessions(){
+  const box=$('sessions');box.textContent='';const now=new Date(),d=now.getUTCDay(),h=now.getUTCHours();
+  const weekend=d===6||(d===5&&h>=22)||(d===0&&h<22);
+  [['Sydney',22,7],['Tokyo',0,9],['London',8,17],['New York',13,22]].forEach(([n,a,b])=>{
+    const o=!weekend&&(a<b?h>=a&&h<b:h>=a||h<b);
+    box.append(el('span',n+(o?' · open':' · closed'),'sess'+(o?' open':'')));
+  });
+}
+sessions();setInterval(sessions,30000);
+function route(){
+  const v=['risk','journal'].includes(location.hash.slice(1))?location.hash.slice(1):'analyze';
+  for(const n of ['analyze','risk','journal'])$('v-'+n).hidden=n!==v;
+  document.querySelectorAll('nav a').forEach(a=>a.hash==='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+}
+addEventListener('hashchange',route);route();
+function history(){
+  const h=store.get('hist')||[];$('hist').textContent='';dash(h);
+  if(!h.length)$('hist').append(el('li','No reads yet. They appear here after your first analysis.'));
+  const w=h.filter(x=>x.result==='Right').length,l=h.filter(x=>x.result==='Wrong').length;
+  $('stats').textContent=w+l?'Right '+w+', wrong '+l+' ('+Math.round(w/(w+l)*100)+'% of '+(w+l)+' marked).'+(w+l<30?' Too few to judge yet; aim for 30 or more.':''):'Nothing marked yet.';
+  h.forEach((x,i)=>{const li=el('li');li.append(el('strong',x.trend,tone(x.trend)),document.createTextNode(' · '+x.label+' · '+x.when+(x.rr?' · plan '+x.rr.toFixed(2)+'R':'')),el('br'));
+    ['Right','Wrong'].forEach(k=>{const b=el('button',x.rr?(k==='Right'?'Target hit':'Stopped out'):k,'mini');b.setAttribute('aria-pressed',x.result===k);b.onclick=()=>{h[i].result=x.result===k?null:k;store.set('hist',h);history()};li.append(b)});$('hist').append(li)});
+}
+$('clear').onclick=()=>{if($('clear').dataset.sure){store.set('hist',[]);history();delete $('clear').dataset.sure;$('clear').textContent='Clear'}else{$('clear').dataset.sure=1;$('clear').textContent='Tap again to erase journal'}};
+history();
+
+$('stop').onclick=()=>ctl?.abort();
+$('go').onclick=async()=>{
+  busy=true;ctl=new AbortController();sync();$('stop').hidden=false;$('result').hidden=true;
+  msg('Reading your chart(s)… this can take a minute or two.');
+  try{
+    const images=await Promise.all(imgs.map(x=>shrink(x.f)));
+    const res=await fetch('/api/analyze',{method:'POST',headers:{'content-type':'application/json'},signal:ctl.signal,body:JSON.stringify({style:$('style').value,note:$('note').value,images})});
+    const r=await res.json().catch(()=>null);
+    if(!res.ok||!r)throw new Error(r?.error||'The reading failed. Please try again.');
+    show(r);msg('');
+    if(r.isChart!==false){
+      const h=store.get('hist')||[];
+      h.unshift({rr:plan(r.plan)?.rr||null,score:Number.isFinite(Number(r.score))?Number(r.score):null,sym:String(r.symbol||''),trend:String(r.trend||'Unclear'),label:[r.symbol,...(Array.isArray(r.timeframes)?r.timeframes.map(t=>t?.timeframe):[])].filter(v=>v&&v!=='Not visible').join(' ')||'Chart',when:new Date().toLocaleString([],{month:'short',day:'numeric',hour:'2-digit',minute:'2-digit'})});
+      store.set('hist',h.slice(0,100));history();
+    }
+  }catch(e){
+    msg(e.name==='AbortError'?'Stopped.':e.message);
+  }finally{busy=false;$('stop').hidden=true;sync()}
+};
+
+sync();
+})();
+</script>
+</body>
+</html>
